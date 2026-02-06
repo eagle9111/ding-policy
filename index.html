@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Ding</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #111;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            font-size: 1.2em;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+        .last-updated {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <p class="last-updated">Last Updated: <span id="current-date"></span></p>
+
+        <h2>1. Overview</h2>
+        <p>Ding ("we", "our", or "us") respects your privacy. This Privacy Policy describes how we handle your information when you use our mobile application.</p>
+
+        <h2>2. Data Collection and Storage</h2>
+        <p>We respect your data privacy. Ding is designed as an offline-first application:</p>
+        <ul>
+            <li><strong>Local Storage:</strong> All data you enter into the app (including subscription details, prices, and history) is stored locally on your device using encrypted databases.</li>
+            <li><strong>No Cloud Sync:</strong> We do not transmit your personal data to any external servers or third-party cloud services.</li>
+            <li><strong>No Analytics:</strong> We do not track your usage behavior or collect personally identifiable information (PII).</li>
+        </ul>
+
+        <h2>3. Permissions</h2>
+        <p>To function correctly, the app may request the following permissions:</p>
+        <ul>
+            <li><strong>Notifications:</strong> Used solely to send you local reminders for your upcoming bills as configured by you. These notifications are scheduled locally on your device.</li>
+        </ul>
+
+        <h2>4. Third-Party Services</h2>
+        <p>The app creates local backups and notifications but does not integrate with third-party advertising, analytics, or tracking services.</p>
+
+        <h2>5. Data Security</h2>
+        <p>Since your data is stored locally on your device, the security of your data relies on the security of your device. We recommend keeping your device software updated and using secure lock screen methods.</p>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>We may update our Privacy Policy from time to time. We will notify you of any changes by updating the "Last Updated" date at the top of this policy.</p>
+
+        <h2>7. Contact Us</h2>
+        <p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us.</p>
+
+        <div class="footer">
+            &copy; <span id="year"></span> Ding. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        // This script automatically updates the Year and Date to match "Today"
+        // exactly like your Flutter code: DateTime.now()
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', options);
+    </script>
+</body>
+</html>
