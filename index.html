@@ -49,12 +49,42 @@
             font-style: italic;
             margin-bottom: 20px;
         }
+        .lang-switch {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .lang-switch button {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            cursor: pointer;
+        }
+        .lang-switch button.active {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
+        .lang {
+            display: none;
+        }
+        .lang.active {
+            display: block;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
+<div class="container">
+
+    <div class="lang-switch">
+        <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+        <button id="btn-zh" onclick="setLang('zh')">中文</button>
+    </div>
+
+    <!-- ================= ENGLISH ================= -->
+    <div id="lang-en" class="lang active">
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last Updated: <span id="current-date"></span></p>
+        <p class="last-updated">Last Updated: <span class="current-date"></span></p>
 
         <h2>1. Overview</h2>
         <p>Ding ("we", "our", or "us") respects your privacy. This Privacy Policy describes how we handle your information when you use our mobile application.</p>
@@ -84,19 +114,66 @@
 
         <h2>7. Contact Us</h2>
         <p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us.</p>
-
-        <div class="footer">
-            &copy; <span id="year"></span> Ding. All rights reserved.
-        </div>
     </div>
 
-    <script>
-        // This script automatically updates the Year and Date to match "Today"
-        // exactly like your Flutter code: DateTime.now()
-        document.getElementById('year').textContent = new Date().getFullYear();
-        
-        const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', options);
-    </script>
+    <!-- ================= CHINESE ================= -->
+    <div id="lang-zh" class="lang">
+        <h1>隐私政策</h1>
+        <p class="last-updated">最后更新：<span class="current-date"></span></p>
+
+        <h2>1. 概述</h2>
+        <p>Ding（“我们”）尊重您的隐私。本隐私政策说明当您使用我们的移动应用程序时，我们如何处理您的信息。</p>
+
+        <h2>2. 数据收集与存储</h2>
+        <p>我们重视您的数据隐私。Ding 被设计为离线优先应用：</p>
+        <ul>
+            <li><strong>本地存储：</strong> 您在应用中输入的所有数据（包括订阅信息、价格和历史记录）都会以加密数据库形式仅存储在您的设备上。</li>
+            <li><strong>无云同步：</strong> 我们不会将您的个人数据传输到任何外部服务器或第三方云服务。</li>
+            <li><strong>无分析追踪：</strong> 我们不会跟踪您的使用行为，也不会收集可识别个人身份的信息（PII）。</li>
+        </ul>
+
+        <h2>3. 权限</h2>
+        <p>为确保应用正常运行，可能会请求以下权限：</p>
+        <ul>
+            <li><strong>通知：</strong> 仅用于根据您的设置发送本地账单提醒。这些通知在您的设备本地安排与触发。</li>
+        </ul>
+
+        <h2>4. 第三方服务</h2>
+        <p>本应用会创建本地备份和通知，但不集成第三方广告、分析或追踪服务。</p>
+
+        <h2>5. 数据安全</h2>
+        <p>由于您的数据仅存储在本地设备中，其安全性取决于设备本身的安全措施。我们建议您保持系统更新并使用安全的锁屏方式。</p>
+
+        <h2>6. 政策变更</h2>
+        <p>我们可能会不时更新本隐私政策。如有更改，我们会通过更新本页面顶部的“最后更新”日期进行通知。</p>
+
+        <h2>7. 联系我们</h2>
+        <p>如果您对本隐私政策有任何问题或建议，欢迎与我们联系。</p>
+    </div>
+
+    <div class="footer">
+        &copy; <span id="year"></span> Ding. All rights reserved.
+    </div>
+
+</div>
+
+<script>
+    function setLang(lang) {
+        document.getElementById('lang-en').classList.remove('active');
+        document.getElementById('lang-zh').classList.remove('active');
+        document.getElementById('btn-en').classList.remove('active');
+        document.getElementById('btn-zh').classList.remove('active');
+
+        document.getElementById('lang-' + lang).classList.add('active');
+        document.getElementById('btn-' + lang).classList.add('active');
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.querySelectorAll('.current-date').forEach(el => {
+        el.textContent = new Date().toLocaleDateString('en-US', options);
+    });
+</script>
 </body>
 </html>
